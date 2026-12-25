@@ -1,0 +1,30 @@
+# AussieToBali
+
+Laravel landing page for AussieToBali. No database is needed.
+
+## Run locally
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+npm install
+npm run build
+php artisan serve
+```
+
+Use `npm run dev` while editing styles or scripts, and `php artisan test` to run the tests.
+
+## Where to edit
+
+- `.env`: WhatsApp number, email and office address
+- `config/aussietobali.php`: packages, prices, photos, services, reviews and social links
+- `config/service_pages.php`: text, SEO title and FAQ of each service page
+- `config/package_pages.php`: text, photos, itinerary and FAQ of each tour package
+- `resources/views/sections/`: one Blade file per page section
+
+Reviews and the guest count marked `'verified' => false` show only when `APP_ENV=local`.
+
+## Going live
+
+Set `APP_ENV=production`, `APP_DEBUG=false` and `APP_URL` (the full `https://` address, used for the canonical link, share image and sitemap). Set `AUSSIETOBALI_CONTACT_CONFIRMED=true` once the email and address are real. Add `Sitemap: https://your-domain/sitemap.xml` to `public/robots.txt`. Point the web root to `public/`, then run `php artisan optimize`. Run it again after each change to `.env` or `config/`.

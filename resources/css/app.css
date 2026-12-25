@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fortawesome/fontawesome-free/css/fontawesome.css';
+@import '@fortawesome/fontawesome-free/css/solid.css';
+@import '@fortawesome/fontawesome-free/css/regular.css';
+@import '@fortawesome/fontawesome-free/css/brands.css';
+
+@source '../views';
+@source '../../config/aussietobali.php';
+
+@theme {
+    --font-sans: 'Inter Variable', 'Inter', sans-serif;
+    --color-navy: #001B54;
+    --color-navy-dark: #00123A;
+    --color-navy-light: #0A2C75;
+    --color-aussiered: #E60023;
+    --color-aussiered-hover: #C4001D;
+    --color-softbg: #F4F7FA;
+}
+
+@layer base {
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--color-aussiered); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+}
+
+.hero-overlay {
+    background: linear-gradient(to right, rgb(0 27 84 / .88) 0%, rgb(0 27 84 / .65) 55%, rgb(0 27 84 / .35) 100%);
+}
+
+@media (max-width: 768px) {
+    .hero-overlay {
+        background: linear-gradient(to bottom, rgb(0 27 84 / .82) 0%, rgb(0 27 84 / .72) 100%);
+    }
+}

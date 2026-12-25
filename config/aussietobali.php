@@ -1,0 +1,191 @@
+<?php
+
+$photo = fn (string $id, int $width) => "https://images.unsplash.com/photo-{$id}?auto=format&fit=crop&w={$width}&q=80";
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Contact details
+    |--------------------------------------------------------------------------
+    | The WhatsApp number uses international format, digits only.
+    | A social link set to null is hidden from the footer.
+    */
+
+    'whatsapp' => env('AUSSIETOBALI_WHATSAPP', '6281350908676'),
+    'whatsapp_display' => env('AUSSIETOBALI_WHATSAPP_DISPLAY', '+62 813-5090-8676'),
+    'email' => env('AUSSIETOBALI_EMAIL', 'hello@aussietobali.com'),
+    'address' => env('AUSSIETOBALI_ADDRESS', 'Jl. Sunset Road No. 88, Seminyak, Bali, Indonesia'),
+
+    'socials' => [
+        'instagram' => 'https://www.instagram.com/aussietobali',
+        'facebook' => 'https://www.facebook.com/aussietobali',
+        'tiktok' => null,
+    ],
+
+    /*
+    | Set to true once the email and address above are real. Until then they
+    | are left out of the business data that Google reads.
+    */
+    'contact_confirmed' => env('AUSSIETOBALI_CONTACT_CONFIRMED', false),
+
+    'seo' => [
+        'title' => 'Bali Tours & Private Drivers for Aussies | AussieToBali',
+        'description' => 'Custom Bali tours, activities, airport transfers and private drivers for Aussie travellers. Fixed AUD prices, no hidden fees. Book on WhatsApp.',
+    ],
+
+    'hero_image' => $photo('1537996194471-e657df975ab4', 1920),
+    'why_image' => $photo('1539367628448-4bc5c9d171c8', 1000),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Bookable items
+    |--------------------------------------------------------------------------
+    | The key is sent by the booking form. Prices are "from" prices in AUD, and
+    | null means a custom quote. Items with "card" => true appear in the
+    | Popular Activities & Packages grid.
+    */
+
+    'packages' => [
+        'ubud-atv' => [
+            'card' => true,
+            'name' => 'Ubud Jungle & ATV Adventure',
+            'price' => 65,
+            'duration' => 'Full Day',
+            'description' => 'Ride through caves, waterfalls, and rice paddies, plus a stop at the iconic jungle swing and coffee plantation.',
+            'image' => $photo('1582959746698-660400376dd6', 600),
+            'alt' => 'Couple riding an ATV through muddy water in Ubud, Bali',
+        ],
+        'nusa-penida' => [
+            'card' => true,
+            'name' => 'Nusa Penida Day Trip',
+            'price' => 85,
+            'duration' => 'Day Trip',
+            'description' => 'Return fast boat, visit Kelingking Beach, Angel’s Billabong, Broken Beach & optional snorkelling with manta rays.',
+            'image' => $photo('1573790387438-4da905039392', 600),
+            'alt' => 'Beach below limestone cliffs on Nusa Penida, Bali',
+        ],
+        'uluwatu-kecak' => [
+            'card' => true,
+            'name' => 'Uluwatu Sunset & Kecak Dance',
+            'price' => 55,
+            'duration' => 'Half Day',
+            'description' => 'Clifftop temple views, famous Kecak Fire Dance at sunset, followed by fresh seafood dinner right on Jimbaran Bay.',
+            'image' => $photo('1720518816836-e351848c5357', 600),
+            'alt' => 'Kecak dance at sunset at Uluwatu Temple, Bali',
+        ],
+        'batur-jeep' => [
+            'card' => true,
+            'name' => 'Mount Batur Sunrise Jeep Tour',
+            'price' => 75,
+            'duration' => 'Early Start',
+            'description' => 'No hiking required! Cruise up the volcano in a 4WD Jeep for golden sunrise, breakfast & black lava fields.',
+            'image' => $photo('1712078953326-346a472bddb0', 600),
+            'alt' => 'Sunrise above the clouds at Mount Batur, Bali',
+        ],
+        'airport' => [
+            'card' => false,
+            'name' => 'Airport Pickup (Ngurah Rai)',
+            'price' => 25,
+        ],
+        'custom' => [
+            'card' => false,
+            'name' => 'Custom Bali Trip',
+            'price' => null,
+        ],
+    ],
+
+    'services' => [
+        [
+            'id' => 'activities',
+            'title' => 'Thrilling Activities',
+            'badge' => 'Most Popular',
+            'badge_class' => 'bg-navy',
+            'icon' => 'fa-person-hiking',
+            'text' => 'Get your heart pumping with muddy ATV quad bike rides, Tanjung Benoa water sports, Mount Batur sunrise treks, rafting, and beginner surf lessons.',
+            'image' => $photo('1555400038-63f5ba517a47', 800),
+            'alt' => 'Green rice terraces and palm trees in Bali',
+            'cta' => 'Explore Activities',
+            'page' => 'bali-activities',
+        ],
+        [
+            'id' => 'tour-packages',
+            'title' => 'Custom Tour Packages',
+            'badge' => 'Tailor-Made',
+            'badge_class' => 'bg-aussiered',
+            'icon' => 'fa-map-location-dot',
+            'text' => 'Your holiday, your pace. We build flexible itineraries for couples, families with kids, or a group of mates heading out for a big weekend.',
+            'image' => $photo('1518548419970-58e3b4079ab2', 800),
+            'alt' => 'Sea temple on a rock at sunset in Bali',
+            'cta' => 'Plan a Custom Tour',
+            'page' => 'custom-bali-tours',
+        ],
+        [
+            'id' => 'airport',
+            'title' => 'Airport Transfer & Transport',
+            'badge' => 'Stress-Free',
+            'badge_class' => 'bg-navy',
+            'icon' => 'fa-car-side',
+            'text' => 'Skip the airport taxi hassle! On-time Ngurah Rai pickup with your name sign, plus clean air-conditioned private daily car & driver hire.',
+            'image' => $photo('1691329128075-cde114b99556', 800),
+            'alt' => 'Balinese gate at Ngurah Rai International Airport',
+            'cta' => 'See Airport Transfers',
+            'page' => 'bali-airport-transfer',
+        ],
+    ],
+
+    'trust' => [
+        ['icon' => 'fa-comments', 'title' => 'English-Speaking', 'text' => 'Friendly Local Drivers'],
+        ['icon' => 'fa-tag', 'title' => 'Fixed Price (AUD/IDR)', 'text' => 'Zero Hidden Costs'],
+        ['icon' => 'fa-calendar-check', 'title' => 'Flexible Cancellation', 'text' => 'Easy Date Changes'],
+        ['icon' => 'fa-headset', 'title' => '24/7 Support', 'text' => 'Aussie-Friendly Team', 'highlight' => true],
+    ],
+
+    'reasons' => [
+        ['icon' => 'fa-snowflake', 'title' => 'Clean, Air-Conditioned Cars', 'text' => 'Modern SUVs & vans with icy-cold AC, bottled water, and plenty of room for surfboards & luggage.'],
+        ['icon' => 'fa-clock-rotate-left', 'title' => 'Flexible Stops Whenever You Like', 'text' => 'Spotted a cool coffee shop, ATM, or local market? Just let your driver know—no rushing, no meter ticking.'],
+        ['icon' => 'fa-gem', 'title' => 'Local Hidden Gems & Photo Spots', 'text' => 'Our drivers know the best times to beat the crowds, authentic warungs, and they take a cracking photo too!'],
+    ],
+
+    'interests' => [
+        'beaches' => ['label' => '🏖️ Beaches', 'value' => 'Beaches & Clubs'],
+        'temples' => ['label' => '🛕 Temples', 'value' => 'Temples & Culture'],
+        'adrenaline' => ['label' => '🏍️ Adrenaline', 'value' => 'Adrenaline & ATV'],
+        'food' => ['label' => '🍜 Food & Cafes', 'value' => 'Local Food & Cafes'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Social proof
+    |--------------------------------------------------------------------------
+    | Entries with "verified" => false show only when APP_ENV=local, with a
+    | "Sample" label. Set it to true once the claim or review is genuine and
+    | the guest has agreed to be quoted.
+    */
+
+    'guest_count' => ['verified' => false, 'number' => '1,200+', 'cities' => 'Sydney, Melbourne & Brisbane'],
+
+    'reviews' => [
+        [
+            'verified' => false,
+            'name' => 'Sarah M.',
+            'initials' => 'SM',
+            'city' => 'Melbourne, VIC',
+            'text' => 'AussieToBali made our family trip so effortless! Our driver Wayan was waiting right at Denpasar airport with a cold drink and looked after our two kids all week. Will definitely book again next year!',
+        ],
+        [
+            'verified' => false,
+            'name' => 'Liam & Jake',
+            'initials' => 'LJ',
+            'city' => 'Sydney, NSW',
+            'text' => 'Did the Ubud ATV and Mount Batur Sunrise Jeep tour with the boys—unreal day out! Fixed price in AUD meant no awkward haggling. Absolute legends.',
+        ],
+        [
+            'verified' => false,
+            'name' => 'Chloe T.',
+            'initials' => 'CT',
+            'city' => 'Brisbane, QLD',
+            'text' => 'Loved how flexible they were. We wanted to skip a temple and stop at a beach club in Uluwatu instead, and our driver sorted it with a smile. Best tour crew in Bali.',
+        ],
+    ],
+];
