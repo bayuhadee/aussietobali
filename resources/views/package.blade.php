@@ -12,7 +12,10 @@
             <x-book-button :package="$key" class="inline-flex items-center justify-center gap-2 bg-aussiered hover:bg-aussiered-hover text-white font-bold px-8 py-4 rounded-full shadow-xl transition-colors">
                 <i class="fa-brands fa-whatsapp text-lg"></i><span>Book This Trip</span>
             </x-book-button>
-            <p class="font-semibold sm:pl-2">From <span class="text-2xl font-extrabold">AUD ${{ $package['price'] }}</span> <span class="text-slate-200">· {{ $package['duration'] }}</span></p>
+            <div class="font-semibold sm:pl-2">
+                <p>From <span class="text-2xl font-extrabold">AUD ${{ $package['price'] }}</span> <span class="text-slate-200">· {{ $package['duration'] }}</span></p>
+                <p class="text-sm text-slate-200">≈ {{ App\Support\Price::idr($package['price']) }}</p>
+            </div>
         </x-page-hero>
 
         <section class="py-20 bg-white">

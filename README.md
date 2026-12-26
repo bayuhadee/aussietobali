@@ -20,6 +20,7 @@ Use `npm run dev` while editing styles or scripts, and `php artisan test` to run
 - `.env`: WhatsApp number, email and office address
 - `config/aussietobali.php`: packages, prices, photos, services, reviews and social links
 - `config/service_pages.php`: text, SEO title and FAQ of each service page
+- `AUSSIETOBALI_IDR_RATE` in `.env`: rupiah per AUD 1, used for the approximate IDR prices (default 12000)
 - `config/package_pages.php`: text, photos, itinerary and FAQ of each tour package
 - `resources/views/sections/`: one Blade file per page section
 

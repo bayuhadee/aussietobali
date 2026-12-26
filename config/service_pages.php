@@ -112,7 +112,7 @@ return [
             ['icon' => 'fa-right-left', 'title' => 'Hotel to hotel', 'text' => 'Moving from Seminyak to Ubud? Turn the transfer into a day out with a few stops on the way.'],
         ],
         'faqs' => [
-            ['q' => 'How much is a Bali airport transfer?', 'a' => 'Transfers start from AUD $:price. The final price depends on where you’re staying and how many people and bags you have. We confirm it before you book.'],
+            ['q' => 'How much is a Bali airport transfer?', 'a' => 'Transfers start from AUD $:price (about :idr). The final price depends on where you’re staying and how many people and bags you have. We confirm it before you book.'],
             ['q' => 'What if my flight is delayed?', 'a' => 'Send us your flight number when you book, and message us on WhatsApp as soon as you know about a delay so we can adjust your pickup.'],
             ['q' => 'Can you fit surfboards or a pram?', 'a' => 'Tell us what you’re bringing when you book and we’ll match the vehicle to your luggage.'],
             ['q' => 'Can I get a child seat?', 'a' => 'Ask when you book and include your child’s age. We’ll let you know what’s available.'],

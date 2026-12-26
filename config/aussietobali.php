@@ -38,6 +38,12 @@ return [
     'why_image' => $photo('1539367628448-4bc5c9d171c8', 1000),
 
     /*
+    | Rupiah for one Australian dollar. The IDR prices on the site are worked
+    | out from the AUD prices with this rate, so update it when the rate moves.
+    */
+    'idr_rate' => (int) env('AUSSIETOBALI_IDR_RATE', 12000),
+
+    /*
     |--------------------------------------------------------------------------
     | Bookable items
     |--------------------------------------------------------------------------

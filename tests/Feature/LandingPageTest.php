@@ -21,6 +21,15 @@ class LandingPageTest extends TestCase
             ->assertSee('https://www.facebook.com/aussietobali');
     }
 
+    public function test_rupiah_prices_follow_the_rate(): void
+    {
+        config(['aussietobali.idr_rate' => 12010]);
+
+        $this->get('/')->assertSee('≈ IDR 780,000')->assertSee('≈ IDR 1,020,000');
+        $this->get('/bali-activities/ubud-atv-adventure')->assertSee('≈ IDR 780,000');
+        $this->get('/bali-airport-transfer')->assertSee('about IDR 300,000');
+    }
+
     public function test_home_page_has_seo_tags(): void
     {
         config(['app.url' => 'https://example.test']);

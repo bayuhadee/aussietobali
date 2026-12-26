@@ -5,7 +5,7 @@
                 <span class="text-aussiered font-bold text-xs uppercase tracking-widest">Aussie Favourites</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">{{ $heading ?? 'Popular Activities & Packages' }}</h2>
             </div>
-            <p class="text-slate-600 text-sm max-w-md">Transparent pricing in AUD. Private hotel pickup &amp; drop-off included from Kuta, Legian, Seminyak, Canggu, Nusa Dua &amp; Ubud.</p>
+            <p class="text-slate-600 text-sm max-w-md">Transparent pricing in AUD, with approximate IDR prices. Private hotel pickup &amp; drop-off included from Kuta, Legian, Seminyak, Canggu, Nusa Dua &amp; Ubud.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 {{ $columns ?? 'lg:grid-cols-4' }} gap-6">
@@ -25,6 +25,7 @@
                             <div>
                                 <span class="text-xs text-slate-500 font-semibold block">From</span>
                                 <span class="text-xl font-extrabold text-navy">AUD ${{ $package['price'] }}</span>
+                                <span class="block text-xs font-semibold text-slate-600 whitespace-nowrap">≈ {{ App\Support\Price::idr($package['price']) }}</span>
                             </div>
                             <x-book-button :package="$key" aria-label="Book {{ $package['name'] }}" class="relative z-10 bg-aussiered hover:bg-aussiered-hover text-white text-xs font-bold px-4 py-3 rounded-full shadow-sm transition-colors">Book Now</x-book-button>
                         </div>

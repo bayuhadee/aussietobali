@@ -29,6 +29,7 @@ class ServicePageTest extends TestCase
             ->assertSee('<meta name="description" content="'.e($page['description']).'">', false)
             ->assertSee("<link rel=\"canonical\" href=\"https://example.test/{$slug}\">", false)
             ->assertDontSee(':price')
+            ->assertDontSee(':idr')
             ->getContent();
 
         $this->assertLessThanOrEqual(60, mb_strlen($page['title']));

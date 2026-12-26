@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Price;
 use App\Support\Seo;
 use Illuminate\View\View;
 
@@ -11,9 +12,10 @@ class ServiceController extends Controller
     {
         $page = config("service_pages.{$service}");
         $price = config("aussietobali.packages.{$page['book']}.price");
+        $values = [':price' => (string) $price, ':idr' => $price ? Price::idr($price) : ''];
 
         $page['faqs'] = array_map(
-            fn (array $faq) => [...$faq, 'a' => str_replace(':price', (string) $price, $faq['a'])],
+            fn (array $faq) => [...$faq, 'a' => strtr($faq['a'], $values)],
             $page['faqs'],
         );
 
