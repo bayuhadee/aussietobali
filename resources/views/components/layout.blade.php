@@ -1,4 +1,4 @@
-@props(['title' => config('aussietobali.seo.title'), 'description' => config('aussietobali.seo.description'), 'path' => '', 'schemas' => []])
+@props(['title' => config('aussietobali.seo.title'), 'description' => config('aussietobali.seo.description'), 'path' => '', 'schemas' => [], 'noindex' => false])
 @use('App\Support\Seo')
 <!DOCTYPE html>
 <html lang="en-AU" class="scroll-smooth scroll-pt-20">
@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
+    @if ($noindex)<meta name="robots" content="noindex">@endif
     <link rel="canonical" href="{{ Seo::url($path) }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AussieToBali">

@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Data shared by the home page and every service and package page.
-        View::composer(['home', 'service', 'package'], function ($view) {
+        View::composer(['home', 'home-new', 'service', 'package'], function ($view) {
             $site = config('aussietobali');
             $visible = fn (array $item) => $item['verified'] || app()->environment('local');
 

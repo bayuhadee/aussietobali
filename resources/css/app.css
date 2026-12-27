@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
+@import '@fontsource/marcellus';
 @import '@fortawesome/fontawesome-free/css/fontawesome.css';
 @import '@fortawesome/fontawesome-free/css/solid.css';
 @import '@fortawesome/fontawesome-free/css/regular.css';
@@ -16,6 +17,14 @@
     --color-aussiered: #E60023;
     --color-aussiered-hover: #C4001D;
     --color-softbg: #F4F7FA;
+
+    /* New home page */
+    --font-display: 'Marcellus', Georgia, serif;
+    --color-leaf: #14694F;
+    --color-leaf-dark: #0C3F31;
+    --color-sand: #F8F5EE;
+    --color-charcoal: #23292B;
+    --color-tide: #1F6286;
 }
 
 @layer base {

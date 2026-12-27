@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\BookingRequest;
 use App\Http\Requests\CustomTourRequest;
+use App\Http\Requests\TripEnquiryRequest;
 use App\Support\WhatsApp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Carbon;
@@ -48,6 +49,22 @@ class InquiryController extends Controller
             ->withFragment('custom-tour')
             ->withInput()
             ->with('quote', ['message' => $message, 'link' => WhatsApp::link($message)]);
+    }
+
+    /** Send the visitor to WhatsApp with their trip idea filled in. */
+    public function tripEnquiry(TripEnquiryRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+
+        return redirect()->away(WhatsApp::link(implode("\n", array_filter([
+            "Hi Aussie to Bali! I'd like help planning a personalised Bali trip.",
+            'Travel Date: '.$this->date($data['travel_date']),
+            'Number of Travellers: '.$data['travellers'],
+            'Hotel Location: '.$data['accommodation'],
+            isset($data['places']) ? 'Places to Visit: '.$data['places'] : null,
+            isset($data['requests']) ? 'Special Requests: '.$data['requests'] : null,
+            'Could you please provide availability and the total price?',
+        ]))));
     }
 
     private function travellers(int|string $count): string

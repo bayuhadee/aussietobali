@@ -22,6 +22,7 @@ Use `npm run dev` while editing styles or scripts, and `php artisan test` to run
 - `config/service_pages.php`: text, SEO title and FAQ of each service page
 - `AUSSIETOBALI_IDR_RATE` in `.env`: rupiah per AUD 1, used for the approximate IDR prices (default 12000)
 - `config/package_pages.php`: text, photos, itinerary and FAQ of each tour package
+- `config/home_new.php`: the draft home page at `/home-new`, hidden from Google. Add real team members and vehicles here
 - `resources/views/sections/`: one Blade file per page section
 
 The footer shows visitors for today, this month and this year. The totals are kept in `storage/app/private/visitors.json`; keep that file when you update the site.
