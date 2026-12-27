@@ -31,4 +31,6 @@ Reviews and the guest count marked `'verified' => false` show only when `APP_ENV
 
 ## Going live
 
+The hosting has no terminal, so `public/build` is kept in Git. Run `npm run build` before each commit that changes styles, scripts or views.
+
 Set `APP_ENV=production`, `APP_DEBUG=false` and `APP_URL` (the full `https://` address, used for the canonical link, share image and sitemap). Set `AUSSIETOBALI_CONTACT_CONFIRMED=true` once the email and address are real. Add `Sitemap: https://your-domain/sitemap.xml` to `public/robots.txt`. Point the web root to `public/`, then run `php artisan optimize`. Run it again after each change to `.env` or `config/`.
