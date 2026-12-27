@@ -151,9 +151,12 @@ return [
     ],
 
     'reasons' => [
-        ['icon' => 'fa-snowflake', 'title' => 'Clean, Air-Conditioned Cars', 'text' => 'Modern SUVs & vans with icy-cold AC, bottled water, and plenty of room for surfboards & luggage.'],
-        ['icon' => 'fa-clock-rotate-left', 'title' => 'Flexible Stops Whenever You Like', 'text' => 'Spotted a cool coffee shop, ATM, or local market? Just let your driver know—no rushing, no meter ticking.'],
-        ['icon' => 'fa-gem', 'title' => 'Local Hidden Gems & Photo Spots', 'text' => 'Our drivers know the best times to beat the crowds, authentic warungs, and they take a cracking photo too!'],
+        ['icon' => 'fa-user-group', 'title' => 'One Local Team, Start to Finish', 'text' => 'Airport pickup, day trips and activities, all sorted in one chat. No chasing different operators.'],
+        ['icon' => 'fa-tag', 'title' => 'Prices in Aussie Dollars', 'text' => 'We confirm your price in AUD before you go, so there’s no haggling and no surprise charges.'],
+        ['icon' => 'fa-plane-arrival', 'title' => 'Sorted Before You Land', 'text' => 'Message us on WhatsApp from home. Your driver will be at arrivals holding a sign with your name.'],
+        ['icon' => 'fa-clock-rotate-left', 'title' => 'Your Day, Your Pace', 'text' => 'Spotted a cool cafe, ATM or local market? Tell your driver and stop. No rushing, no meter ticking.'],
+        ['icon' => 'fa-gem', 'title' => 'Local Know-How', 'text' => 'Your driver knows when to beat the crowds, where to find a real warung, and how to take a cracking photo.'],
+        ['icon' => 'fa-snowflake', 'title' => 'Clean, Air-Conditioned Cars', 'text' => 'Modern SUVs and vans with icy-cold AC, bottled water, and room for surfboards and luggage.'],
     ],
 
     'interests' => [

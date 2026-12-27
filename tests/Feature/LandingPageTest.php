@@ -17,6 +17,7 @@ class LandingPageTest extends TestCase
         $this->get('/')->assertOk()
             ->assertSee('Ubud Jungle & ATV Adventure')
             ->assertSee('AUD $65')
+            ->assertSee('Explore Bali with a Trusted Local Team')
             ->assertSee('https://wa.me/6281350908676')
             ->assertSee('https://www.facebook.com/aussietobali');
     }
