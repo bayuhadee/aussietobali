@@ -37,6 +37,9 @@ return [
     'hero_image' => $photo('1537996194471-e657df975ab4', 1920),
     'why_image' => $photo('1539367628448-4bc5c9d171c8', 1000),
 
+    // Visitor totals shown in the footer. Delete the file to start again from 0.
+    'visitors_file' => storage_path('app/private/visitors.json'),
+
     /*
     | Rupiah for one Australian dollar. The IDR prices on the site are worked
     | out from the AUD prices with this rate, so update it when the rate moves.

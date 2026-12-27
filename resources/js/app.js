@@ -39,3 +39,17 @@ if ('reopen' in modal.dataset) {
 window.addEventListener('load', () => {
     document.querySelector('#tourResult, #custom-tour [data-error]')?.scrollIntoView({ behavior: 'instant', block: 'center' });
 });
+
+// Count this visit from the browser, so that most bots are left out.
+const visitors = document.getElementById('visitors');
+fetch(visitors.dataset.url, {
+    method: 'POST',
+    headers: { 'X-CSRF-TOKEN': visitors.dataset.token, Accept: 'application/json' },
+})
+    .then((response) => (response.ok ? response.json() : {}))
+    .then((totals) => {
+        for (const [period, total] of Object.entries(totals)) {
+            visitors.querySelector(`[data-period="${period}"]`).textContent = total.toLocaleString('en-AU');
+        }
+    })
+    .catch(() => {});

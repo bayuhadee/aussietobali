@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\Visitors;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -29,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
                 'site' => $site,
                 'cards' => array_filter($site['packages'], fn (array $package) => $package['card']),
                 'reviews' => array_values(array_filter($site['reviews'], $visible)),
+                'visitors' => Visitors::current(),
                 'guestCount' => $visible($site['guest_count']) ? $site['guest_count'] : null,
             ]);
         });

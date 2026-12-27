@@ -24,6 +24,8 @@ Use `npm run dev` while editing styles or scripts, and `php artisan test` to run
 - `config/package_pages.php`: text, photos, itinerary and FAQ of each tour package
 - `resources/views/sections/`: one Blade file per page section
 
+The footer shows visitors for today, this month and this year. The totals are kept in `storage/app/private/visitors.json`; keep that file when you update the site.
+
 Reviews and the guest count marked `'verified' => false` show only when `APP_ENV=local`.
 
 ## Going live

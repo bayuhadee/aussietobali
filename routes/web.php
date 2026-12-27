@@ -4,6 +4,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\VisitController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -15,3 +16,5 @@ Route::middleware('throttle:20,1')->group(function () {
     Route::post('/booking', [InquiryController::class, 'booking'])->name('booking.store');
     Route::post('/custom-tour', [InquiryController::class, 'customTour'])->name('custom-tour.store');
 });
+
+Route::post('/visit', VisitController::class)->middleware('throttle:60,1,visit')->name('visit.store');
